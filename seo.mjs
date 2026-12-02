@@ -84,6 +84,14 @@ export function pageHead({page, lang, service, origin, pathFor, name, asset, pho
   const meta = (attribute, values) => Object.entries(values).map(([key, value]) => `<meta ${attribute}="${key}" content="${escapeHtml(value)}">`).join('\n')
   const alternates = [['ar-SA','ar'],['en','en'],['x-default','ar']].map(([code, l]) => `<link rel="alternate" hreflang="${code}" href="${escapeHtml(pathFor(page, l))}">`)
   return `<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5YKG128Y3N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-5YKG128Y3N');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)}</title>
 ${meta('name', named)}
